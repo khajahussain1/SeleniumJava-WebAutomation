@@ -1,0 +1,19 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="MobileSuite" parallel="tests" data-provider-thread-count="2">
+
+    <test name="Android">
+        <classes>
+            <!--<class name="com.mobile.TestRunner.AndroidTestRunner"/>-->
+            <class name="com.mobile.TestRunner.IOSTestRunner"/>
+        </classes>
+    </test>
+
+    <test name="IOS">
+        <classes>
+            <!--<class name="com.mobile.TestRunner.AndroidTestRunner"/>-->
+            <class name="com.mobile.TestRunner.IOSTestRunner"/>
+        </classes>
+    </test>
+
+</suite>
+
