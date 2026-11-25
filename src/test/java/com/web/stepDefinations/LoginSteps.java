@@ -1,6 +1,8 @@
 package com.web.stepDefinations;
 
+import com.codoid.products.exception.FilloException;
 import com.web.Pages.LoginPage;
+import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.When;
 
@@ -9,7 +11,7 @@ import static com.web.WebDrivers.WebDriverManager.getDriver;
 
 public class LoginSteps {
 
-        private LoginPage loginPage;
+        private LoginPage loginPage= new LoginPage(getDriver());
 
         @Given("the mobile app is launched")
         public void mobileAppIsLaunched() {
@@ -31,4 +33,9 @@ public class LoginSteps {
         public void submitLoginForm() throws InterruptedException {
             loginPage.clickLoginButton();
         }
+
+    @When("User creates following users")
+    public void create_users(DataTable table) throws InterruptedException, FilloException {
+        loginPage.loginWithDataTable(table);
+    }
 }

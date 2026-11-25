@@ -3,10 +3,12 @@ package com.web.stepDefinations;
 import com.web.Utilities.GlobalVariables;
 import com.web.Utilities.MyService;
 import com.web.Utilities.MyTestResults;
+import com.web.WebDrivers.CreateWebDriver;
 import com.web.WebDrivers.WebDriverManager;
 import io.cucumber.java.After;
 import io.cucumber.java.Before;
 import io.cucumber.java.Scenario;
+import org.openqa.selenium.WebDriver;
 
 import java.net.MalformedURLException;
 
@@ -21,9 +23,10 @@ public class Hooks {
 //    }
 
     @Before(order =0)
-    public void beforeScenarioStart() throws MalformedURLException {
+    public void beforeScenarioStart() throws Exception {
         //String platform = ppty.getProperty("PLATFORM");
-        WebDriverManager.InitializeDriver();
+        WebDriver driver = WebDriverManager.InitializeDriver();
+        WebDriverManager.setDriver(driver);
 //        AppiumDriver driver = AppiumDriverManager.InitializeDriver();
 //        AppiumDriverManager.setDriver(driver);
     }
@@ -68,7 +71,7 @@ public class Hooks {
 
         }
         MyService.getInstance().flush(0);
-        WebDriverManager.quitDriver();
+        //WebDriverManager.quitDriver();
 
     }
 

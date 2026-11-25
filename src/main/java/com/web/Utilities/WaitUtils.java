@@ -1,5 +1,7 @@
 package com.web.Utilities;
 
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -11,19 +13,17 @@ import static com.web.WebDrivers.WebDriverManager.getDriver;
 
 public class WaitUtils{
     private static WebDriverWait wait;
+    private static JavascriptExecutor js;
 
     static{
         wait = new WebDriverWait(getDriver(), Duration.ofSeconds(100));
+        js = (JavascriptExecutor) getDriver();
     }
 
     public static void standedWait(int timeout) throws InterruptedException {
 
         Thread.sleep(1000*timeout);
     }
-
-//    public static void webDriverWaitInit() throws InterruptedException {
-//        wait = new WebDriverWait(getDriver(), Duration.ofSeconds(100));
-//    }
 
     public static void waitForElementClickable(WebElement element) throws InterruptedException {
         //wait = new WebDriverWait(getDriver(), Duration.ofSeconds(100));
@@ -36,4 +36,18 @@ public class WaitUtils{
 
     }
 
+    public static void setUpImplicitWat()
+    {
+        getDriver().manage().timeouts().implicitlyWait(Duration.ofSeconds(60));
+    }
+
+    public static void javascriptWait()
+    {
+        js.executeScript("window.scrollBy(0,1000)");
+    }
+
+    public static void javascriptWait(int timeout)
+        {
+        js.executeScript("window.scrollBy(0,1000)");
+        }
 }

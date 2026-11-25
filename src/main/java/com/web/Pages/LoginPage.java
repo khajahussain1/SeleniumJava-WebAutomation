@@ -2,6 +2,7 @@ package com.web.Pages;
 
 import com.codoid.products.exception.FilloException;
 import com.web.ConfigReader.FilloReader;
+import com.web.Utilities.CommanMethods;
 import com.web.Utilities.WaitUtils;
 import io.cucumber.datatable.DataTable;
 import org.openqa.selenium.WebDriver;
@@ -20,55 +21,50 @@ public class LoginPage {
     }
 
     //Object Repository
-    @FindBy(xpath="")
+    @FindBy(xpath="//div[@class='pg-nav-account pg-dd']/a")
     private WebElement LoginPage_My_Account_button;
 
-    @FindBy(xpath = "")
+    @FindBy(xpath = "//input[@id='input-email']")
     private WebElement LoginPage_username_textbox;
 
-    @FindBy(xpath = "")
+    @FindBy(xpath = "//input[@id='input-password']")
     private WebElement LoginPage_password_textbox;
 
-    @FindBy(xpath = "")
+    @FindBy(xpath = "//button[text()='Login']")
     private WebElement LoginPage_signin_button;
 
-    public void  clickMyAccountButton() {
-        LoginPage_My_Account_button.click();
+    public void  clickMyAccountButton() throws InterruptedException {
+        //LoginPage_My_Account_button.click();
+        CommanMethods.click_button(LoginPage_My_Account_button);
     }
 
-    public void enterUserName(String userName) {
-        LoginPage_username_textbox.sendKeys(userName);
+    public void enterUserName(String userName) throws InterruptedException {
+        //LoginPage_username_textbox.sendKeys(userName);
+        CommanMethods.enterText(LoginPage_username_textbox, userName);
     }
 
-    public void enterPassword(String password) {
-        LoginPage_password_textbox.sendKeys(password);
+    public void enterPassword(String password) throws InterruptedException {
+        //LoginPage_password_textbox.sendKeys(password);
+        CommanMethods.enterText(LoginPage_password_textbox, password);
     }
-    public void clickLoginButton() {
-        LoginPage_signin_button.click();
+    public void clickLoginButton() throws InterruptedException {
+        //LoginPage_signin_button.click();
+        CommanMethods.click_button(LoginPage_signin_button);
     }
     public boolean isLoginButtonPresent() {
         return LoginPage_signin_button.isDisplayed();
     }
 
     public void loginWithDataTable(DataTable dataTable) throws InterruptedException, FilloException {
-        String username = FilloReader.readExcelValue("Login", "Username");
-        String password = FilloReader.readExcelValue("Login", "password");
-
-        WaitUtils.waitForElementClickable(LoginPage_My_Account_button);
-        LoginPage_My_Account_button.click();
+//        String username = FilloReader.readExcelValue("Login", "Username");
+//        String password = FilloReader.readExcelValue("Login", "password");
+        CommanMethods.click_button(LoginPage_My_Account_button);
 
         for(Map<String,String> row:dataTable.asMaps())
         {
-            //WaitUtils.waitVisibilityofElement(LoginPage_username_textbox);
-            LoginPage_username_textbox.clear();
-            LoginPage_username_textbox.sendKeys(row.get("username"));
-
-            //WaitUtils.waitVisibilityofElement(LoginPage_password_textbox);
-            LoginPage_password_textbox.clear();
-            LoginPage_password_textbox.sendKeys(row.get("password"));
-
-            WaitUtils.waitForElementClickable(LoginPage_signin_button);
-            LoginPage_signin_button.click();
+            CommanMethods.enterText(LoginPage_username_textbox, row.get("username"));
+            CommanMethods.enterText(LoginPage_password_textbox, row.get("password"));
+            CommanMethods.click_button(LoginPage_signin_button);
 
             //FilloReader.updateExcelValue();
         }

@@ -19,4 +19,14 @@ static{
     }
 }
 
+    public static String getString(String key) {
+        return ppty.getProperty(key);
+    }
+
+    public static int getInt(String key) {
+        String value = ppty.getProperty(key);
+        int result = value!=null?Integer.parseInt(value) : 0;
+        return result;
+    }
+
 }

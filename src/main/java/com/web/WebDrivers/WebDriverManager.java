@@ -12,19 +12,20 @@ public class WebDriverManager {
     protected static ThreadLocal<WebDriver> TLDriver = new ThreadLocal<>();
     public static Scenario scenario;
 
-    public static WebDriver InitializeDriver() throws MalformedURLException {
+    public static WebDriver InitializeDriver() throws Exception {
         String executionType = ppty.getProperty("executionType");
-        String browserName = ppty.getProperty("browser");
+        String LocalBrowserName = ppty.getProperty("LocalBrowserName");
 
         String os = System.getProperty("os");
-        String browser = System.getProperty("browser");
+        String remoteBrowser = System.getProperty("RemoteBrowser");
+        //String remoteBrowser = BrowserManager.getBrowser();
 
         if(executionType.toUpperCase().equalsIgnoreCase("LOCAL")) {
-            return CreateWebDriver.CreateLocalWebDriver(browserName);
+            return CreateWebDriver.CreateLocalWebDriver(LocalBrowserName);
 
         }
         if(executionType.toUpperCase().equalsIgnoreCase("REMOTE")) {
-            return CreateWebDriver.CreateRemoteWebDriver(os, browser);
+            return CreateWebDriver.CreateRemoteWebDriver(os, remoteBrowser);
         }
 
         throw new RuntimeException("Platform not supported");

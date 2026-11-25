@@ -22,7 +22,7 @@ Feature: login functionality
   @Login_Smoke_Test
   Scenario: Create Multiple Users
     When User creates following users
-      | username | role     |
+      | username | password |
       | admin    | Admin    |
       | jhon     | User     |
       | david    | User     |
