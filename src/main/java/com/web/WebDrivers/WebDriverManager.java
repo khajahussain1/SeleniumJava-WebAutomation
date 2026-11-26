@@ -12,12 +12,12 @@ public class WebDriverManager {
     protected static ThreadLocal<WebDriver> TLDriver = new ThreadLocal<>();
     public static Scenario scenario;
 
-    public static WebDriver InitializeDriver() throws Exception {
+    public static WebDriver InitializeDriver(String remoteBrowser) throws Exception {
         String executionType = ppty.getProperty("executionType");
         String LocalBrowserName = ppty.getProperty("LocalBrowserName");
 
         String os = System.getProperty("os");
-        String remoteBrowser = System.getProperty("RemoteBrowser");
+        //String remoteBrowser = System.getProperty("RemoteBrowser");
         //String remoteBrowser = BrowserManager.getBrowser();
 
         if(executionType.toUpperCase().equalsIgnoreCase("LOCAL")) {
@@ -32,10 +32,10 @@ public class WebDriverManager {
     }
 
     public static WebDriver getDriver() {
-        WebDriver driver = TLDriver.get();
+        /*WebDriver driver = TLDriver.get();
         if (driver == null) {
             throw new RuntimeException("Driver not initialized");
-        }
+        }*/
         return TLDriver.get();
     }
 

@@ -3,6 +3,8 @@ package com.web.stepDefinations;
 import com.web.Utilities.GlobalVariables;
 import com.web.Utilities.MyService;
 import com.web.Utilities.MyTestResults;
+import com.web.Utilities.TestContext;
+import com.web.WebDrivers.BrowserManager;
 import com.web.WebDrivers.CreateWebDriver;
 import com.web.WebDrivers.WebDriverManager;
 import io.cucumber.java.After;
@@ -10,23 +12,27 @@ import io.cucumber.java.Before;
 import io.cucumber.java.Scenario;
 import org.openqa.selenium.WebDriver;
 
-import java.net.MalformedURLException;
-
 public class Hooks {
-//    public static TreeMap<String,String> map = null;
-//    public static Logger logger = Logger.getLogger(Hooks.class);
-//
-//    @Before
-//    public static void SetUp(Scenario s)
-//    {
-//        logger.info("Test case name : "+s.getName());
-//    }
+
+    private TestContext context;
+
+    public Hooks(TestContext context) {
+        this.context = context;
+        System.out.println("Welcome to hyd");
+        System.out.println("TestContext.getBrowser() --"+ TestContext.getBrowser());
+    }
 
     @Before(order =0)
     public void beforeScenarioStart() throws Exception {
-        //String platform = ppty.getProperty("PLATFORM");
-        WebDriver driver = WebDriverManager.InitializeDriver();
-        WebDriverManager.setDriver(driver);
+        //WebDriver driver = BrowserFactory.launchBrowser();
+        System.out.println("Welcome to hyd");
+        WebDriverManager.InitializeDriver(TestContext.getBrowser());
+
+        //context.setDriver(driver);
+//        System.out.println("TestContext.getBrowser() --"+ TestContext.getBrowser());
+//        String browser = TestContext.getBrowser();
+//        WebDriverManager.InitializeDriver(browser);
+
 //        AppiumDriver driver = AppiumDriverManager.InitializeDriver();
 //        AppiumDriverManager.setDriver(driver);
     }

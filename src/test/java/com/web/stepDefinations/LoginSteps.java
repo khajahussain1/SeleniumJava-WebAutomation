@@ -2,18 +2,34 @@ package com.web.stepDefinations;
 
 import com.codoid.products.exception.FilloException;
 import com.web.Pages.LoginPage;
+import com.web.Utilities.TestContext;
+import com.web.WebDrivers.WebDriverManager;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.When;
+import org.openqa.selenium.WebDriver;
 
 import static com.web.WebDrivers.WebDriverManager.getDriver;
 
 
 public class LoginSteps {
 
-        private LoginPage loginPage= new LoginPage(getDriver());
+    private TestContext context;
+    //private WebDriver driver;
+     LoginPage loginPage= new LoginPage(WebDriverManager.getDriver());
+    //LoginPageObjects login;
+    /*public LoginSteps(TestContext context) {
+        this.context = context;
+    }*/
 
-        @Given("the mobile app is launched")
+    /*public LoginSteps(TestContext context) {
+        this.context = context;
+
+        //loginPage = context.getloginPage();
+
+    }*/
+
+        /*@Given("the mobile app is launched")
         public void mobileAppIsLaunched() {
             loginPage = new LoginPage(getDriver());
         }
@@ -33,7 +49,7 @@ public class LoginSteps {
         public void submitLoginForm() throws InterruptedException {
             loginPage.clickLoginButton();
         }
-
+*/
     @When("User creates following users")
     public void create_users(DataTable table) throws InterruptedException, FilloException {
         loginPage.loginWithDataTable(table);

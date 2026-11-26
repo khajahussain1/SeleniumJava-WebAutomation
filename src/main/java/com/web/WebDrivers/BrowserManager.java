@@ -2,13 +2,13 @@ package com.web.WebDrivers;
 
 public class BrowserManager {
 
-    private static ThreadLocal<String> browser = new ThreadLocal<>();
+    private static ThreadLocal<String> BROWSER = new ThreadLocal<>();
 
     public static void setBrowser(String browserName) {
-        browser.set(browserName);
+        BROWSER.set(browserName);
     }
 
     public static String getBrowser() {
-        return browser.get();
+        return BROWSER.get();
     }
 }

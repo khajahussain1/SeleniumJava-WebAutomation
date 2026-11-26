@@ -2,6 +2,7 @@ package com.web.WebDrivers;
 
 
 import com.web.Utilities.CommanMethods;
+import com.web.Utilities.GlobalVariables;
 import com.web.Utilities.WaitUtils;
 import org.openqa.selenium.*;
 import io.github.bonigarcia.wdm.*;
@@ -18,8 +19,7 @@ import java.net.MalformedURLException;
 import java.net.URL;
 
 import static com.web.ConfigReader.ConfigReader.ppty;
-import static com.web.WebDrivers.WebDriverManager.TLDriver;
-import static com.web.WebDrivers.WebDriverManager.getDriver;
+import static com.web.WebDrivers.WebDriverManager.*;
 
 public class CreateWebDriver {
 
@@ -59,8 +59,27 @@ public class CreateWebDriver {
     public static WebDriver CreateRemoteWebDriver(String os, String remoteBrowser) throws MalformedURLException {
 
         MutableCapabilities  options = new MutableCapabilities();
+        //MutableCapabilities  options = null;
         //os
-        if(os.equalsIgnoreCase("windows"))
+        switch (os.trim().toLowerCase()) {
+
+            case "windows":
+                options.setCapability("platformName","Windows");
+                break;
+
+            case "linux":
+                options.setCapability("platformName","Linux");
+                break;
+
+            case "mac":
+                options.setCapability("platformName","Mac");
+                break;
+
+            default:
+                throw new RuntimeException(
+                        "Unsupported OS : " + os);
+        }
+        /*if(os.trim().equalsIgnoreCase("windows"))
         {
             options.setCapability("platformName","Windows");
         }else if(os.equalsIgnoreCase("linux"))
@@ -72,27 +91,39 @@ public class CreateWebDriver {
         }else{
             System.out.println("Unsupported Operating System");
             //return;
-        }
+        }*/
         System.out.println("RemoteBrowser = " + remoteBrowser);
 
-        switch (remoteBrowser.toLowerCase())
+        switch (remoteBrowser.trim().toLowerCase())
         {
             case "chrome":
-                options=new ChromeOptions();
+                ChromeOptions chromeOptions = new ChromeOptions();
+                chromeOptions.addArguments("--start-maximized");
+                options = chromeOptions;
                 break;
+//                options=new ChromeOptions();
+//                break;
 
             case "firefox":
-                options=new FirefoxOptions();
+                FirefoxOptions firefoxOptions = new FirefoxOptions();
+                options = firefoxOptions;
                 break;
+//                options=new FirefoxOptions();
+//                break;
 
             case  "edge":
-                options=new EdgeOptions();
+                EdgeOptions edgeOptions = new EdgeOptions();
+                options = edgeOptions;
                 break;
+//                options=new EdgeOptions();
+//                break;
 
             default:
-                System.out.println("Unsupported Operating System");
+                throw new IllegalArgumentException("Unsupported Browser: " + remoteBrowser);
         }
-            TLDriver.set(new RemoteWebDriver(new URL(ppty.getProperty("hubUrl")), options));
+        System.out.println("Thread ID : " + Thread.currentThread().getId() + " Browser : " + remoteBrowser);
+            //TLDriver.set(new RemoteWebDriver(new URL(ppty.getProperty("hubUrl")), options));
+           setDriver(new RemoteWebDriver(new URL(ppty.getProperty("hubUrl")), options));
             CommanMethods.maximiseWindow();
             CommanMethods.loadBaseURL();
             WaitUtils.setUpImplicitWat();

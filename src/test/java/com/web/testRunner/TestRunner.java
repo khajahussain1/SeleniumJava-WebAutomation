@@ -1,12 +1,15 @@
 package com.web.testRunner;
 
 
+import com.web.Utilities.GlobalVariables;
+import com.web.Utilities.TestContext;
 import com.web.WebDrivers.BrowserManager;
 import io.cucumber.testng.AbstractTestNGCucumberTests;
 import io.cucumber.testng.CucumberOptions;
 import org.testng.ITestContext;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.DataProvider;
+import org.testng.annotations.Optional;
 import org.testng.annotations.Parameters;
 
 import java.util.concurrent.ExecutionException;
@@ -28,12 +31,18 @@ public class TestRunner extends AbstractTestNGCucumberTests {
         System.out.println(Thread.currentThread().getName() + " : " + RemoteBrowser);
     }
 */
-    @Parameters({"os", "RemoteBrowser"})
+
     @BeforeClass(alwaysRun = true)
-    public void beforClass(String os, String RemoteBrowser) throws InterruptedException, ExecutionException
-    {
-        System.setProperty("os", os);
-        System.setProperty("RemoteBrowser", RemoteBrowser);
+    @Parameters({"os", "RemoteBrowser"})
+    public void beforClass(@Optional("Mac") String os, String RemoteBrowser) throws Exception {
+//        System.setProperty("os", os);
+//        System.setProperty("RemoteBrowser", RemoteBrowser);
+        //BrowserManager.setBrowser(RemoteBrowser);
+        TestContext tc= new TestContext(RemoteBrowser);
+
+//       System.out.println("os"+ os);
+//       System.out.println("RemoteBrowser"+ RemoteBrowser);
+//        GlobalVariables.browserNames=RemoteBrowser;
     }
 
     /*@BeforeClass(alwaysRun = true)
